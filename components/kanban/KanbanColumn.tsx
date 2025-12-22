@@ -1,5 +1,6 @@
 import { ChevronDown, Plus } from "lucide-react";
-import { KanbanItemCard, TaskItem } from "./KanbanItemCard";
+import { KanbanItemCard } from "./KanbanItemCard";
+import { ColumnData } from "@/shared/kanban";
 
 interface KanbanColumnProps {
   columnData: ColumnData;
