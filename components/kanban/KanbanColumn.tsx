@@ -1,14 +1,6 @@
 import { ChevronDown, Plus } from "lucide-react";
 import { KanbanItemCard, TaskItem } from "./KanbanItemCard";
 
-export interface ColumnData {
-  id: string;
-  title: string;
-  taskCount: number;
-  tasks: TaskItem[];
-  headerColor: "red" | "yellow" | "green" | "blue" | "gray";
-}
-
 interface KanbanColumnProps {
   columnData: ColumnData;
 }

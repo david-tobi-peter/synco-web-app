@@ -1,17 +1,5 @@
+import { KanbanItemCardProps } from "@/shared/kanban";
 import { Clock, UserCircle2, X } from "lucide-react";
-
-export interface TaskItem {
-  id: string;
-  title: string;
-  description: string;
-  date: string;
-  statusColor: "red" | "yellow" | "green";
-  assignedTo: string;
-}
-
-export interface KanbanItemCardProps {
-  task: TaskItem;
-}
 
 const statusColorMap = {
   red: "bg-red-500",
