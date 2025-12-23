@@ -22,11 +22,7 @@ export const View = ({ projectId }: KanbanViewProps) => {
     );
 
     if (!teamWithProject) {
-      return {
-        currentProject: null,
-        currentTeam: null,
-        teamProjects: []
-      };
+      return { currentProject: null, currentTeam: null, teamProjects: [] };
     }
 
     const project = teamWithProject.projects.find(p => p.id === projectId);
@@ -34,7 +30,7 @@ export const View = ({ projectId }: KanbanViewProps) => {
     return {
       currentProject: project ?? null,
       currentTeam: teamWithProject,
-      teamProjects: teamWithProject.projects
+      teamProjects: teamWithProject.projects,
     };
   }, [projectId]);
 
@@ -43,21 +39,28 @@ export const View = ({ projectId }: KanbanViewProps) => {
 
     return [
       {
-        id: `${projectId}-todo`,
+        id: "to-do",
         title: "To Do",
         headerColor: "red",
         tasks: projectTasks.filter(t => t.statusColor === "red"),
         taskCount: projectTasks.filter(t => t.statusColor === "red").length,
       },
       {
-        id: `${projectId}-review`,
-        title: "Code Review",
+        id: "in-progress",
+        title: "In Progress",
         headerColor: "yellow",
         tasks: projectTasks.filter(t => t.statusColor === "yellow"),
         taskCount: projectTasks.filter(t => t.statusColor === "yellow").length,
       },
       {
-        id: `${projectId}-done`,
+        id: "in-review",
+        title: "In Review",
+        headerColor: "blue",
+        tasks: projectTasks.filter(t => t.statusColor === "blue"),
+        taskCount: projectTasks.filter(t => t.statusColor === "blue").length,
+      },
+      {
+        id: "done",
         title: "Done",
         headerColor: "green",
         tasks: projectTasks.filter(t => t.statusColor === "green"),
@@ -85,10 +88,15 @@ export const View = ({ projectId }: KanbanViewProps) => {
         <div className="relative">
           <button
             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-            className="flex items-center gap-2 text-2xl font-semibold text-gray-800 hover:text-gray-600 transition-colors"
+            className="flex items-center gap-2 text-lg font-medium text-gray-700 tracking-tight hover:text-gray-600 transition-colors duration-150"
           >
-            {currentProject.name}
-            <ChevronDown className={`w-5 h-5 transition-transform cursor-pointer ${isDropdownOpen ? 'rotate-180' : ''}`} />
+            <span className="flex-1 min-w-0 truncate">
+              {currentProject.name}
+            </span>
+
+            <ChevronDown
+              className={`w-4 h-4 text-gray-500 transition-transform duration-150 ${isDropdownOpen ? "rotate-180" : ""} cursor-pointer`}
+            />
           </button>
 
           {isDropdownOpen && (
@@ -104,7 +112,6 @@ export const View = ({ projectId }: KanbanViewProps) => {
                     {currentTeam?.name} Projects
                   </p>
                 </div>
-
                 <div className="p-1">
                   {teamProjects.map((project) => (
                     <button
@@ -125,7 +132,7 @@ export const View = ({ projectId }: KanbanViewProps) => {
         </div>
       </div>
 
-      <div className="flex space-x-4 p-4 overflow-x-auto overflow-y-hidden flex-grow bg-gray-100">
+      <div className="flex space-x-4 p-4 overflow-x-auto items-start">
         {projectColumns.map((column) => (
           <Column key={column.id} columnData={column} />
         ))}

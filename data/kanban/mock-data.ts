@@ -2,7 +2,7 @@ import { ColumnData, TaskItem } from "@/shared/kanban";
 
 export const MOCK_TASKS: (TaskItem)[] = [
   // --- PROJECT P-1: Alpha Release (Product Dev Team) ---
-  { id: "p1-t1", title: "Implement Auth Flow with Firebase", description: "Set up sign-in, sign-up, and session management using Firebase Authentication hooks.", date: "01/05/2026", statusColor: "red", assignedTo: "Alice", projectId: "p-1" },
+  { id: "p1-t1", title: "Implement Auth Flow with Firebase and Firebase and Firebase", description: "Set up sign-in, sign-up, and session management using Firebase Authentication hooks.", date: "01/05/2026", statusColor: "red", assignedTo: "Alice", projectId: "p-1" },
   { id: "p1-t2", title: "Define Core Database Schema", description: "Finalize structure for Tasks, Users, and Columns in Firestore/Supabase.", date: "01/06/2026", statusColor: "red", assignedTo: "Bob", projectId: "p-1" },
   { id: "p1-t3", title: "Design Mobile-First Layout for Dashboard", description: "Ensure the Kanban and Analytics views are fully responsive below 640px.", date: "01/07/2026", statusColor: "red", assignedTo: "Charlie", projectId: "p-1" },
   { id: "p1-t4", title: "Research DND Library Options", description: "Evaluate react-beautiful-dnd vs. @dnd-kit for drag-and-drop implementation.", date: "01/08/2026", statusColor: "red", assignedTo: "Alice", projectId: "p-1" },
@@ -24,6 +24,9 @@ export const MOCK_TASKS: (TaskItem)[] = [
   { id: "p1-t18", title: "Component Library Documentation", description: "Generated Storybook documentation for all reusable components.", date: "01/22/2026", statusColor: "green", assignedTo: "Alice", projectId: "p-1" },
   { id: "p1-t19", title: "Initial Deployment to Staging", description: "Application is live and accessible on the staging environment URL.", date: "01/23/2026", statusColor: "green", assignedTo: "Charlie", projectId: "p-1" },
   { id: "p1-t20", title: "Client Kick-off Meeting", description: "Presented the working prototype and gathered initial feedback.", date: "01/24/2026", statusColor: "green", assignedTo: "Team Lead", projectId: "p-1" },
+  { id: "p1-t21", title: "Code Review of Auth Module", description: "Review implementation of authentication flow and ensure secure handling.", date: "01/25/2026", statusColor: "blue", assignedTo: "Bob", projectId: "p-1" },
+  { id: "p1-t22", title: "UI/UX Review for Dashboard", description: "Review mobile-first dashboard layout and provide feedback.", date: "01/26/2026", statusColor: "blue", assignedTo: "Charlie", projectId: "p-1" },
+  { id: "p1-t23", title: "Test API Error Handling", description: "Ensure all API responses are correctly handled in UI and error states.", date: "01/27/2026", statusColor: "blue", assignedTo: "Alice", projectId: "p-1" },
 
   // --- PROJECT P-2: V3 Core Platform (Product Dev Team) ---
   { id: "p2-t1", title: "Define Microservices Architecture", description: "Document the split and interaction between core services and API gateway.", date: "02/01/2026", statusColor: "red", assignedTo: "Bob", projectId: "p-2" },
@@ -37,6 +40,9 @@ export const MOCK_TASKS: (TaskItem)[] = [
 
   { id: "p2-t8", title: "Security Audit of User API", description: "Run vulnerability scans and fix identified high-priority security flaws.", date: "02/20/2026", statusColor: "green", assignedTo: "Team Lead", projectId: "p-2" },
   { id: "p2-t9", title: "Automated Backup Configuration", description: "Ensure daily backups are running and successfully tested for restoration.", date: "02/22/2026", statusColor: "green", assignedTo: "Charlie", projectId: "p-2" },
+
+  { id: "p2-t10", title: "API Endpoint Review", description: "Verify GraphQL endpoint schema and resolvers before production.", date: "02/25/2026", statusColor: "blue", assignedTo: "Alice", projectId: "p-2" },
+  { id: "p2-t11", title: "Microservices Integration Review", description: "Check communication between services for correct request/response handling.", date: "02/26/2026", statusColor: "blue", assignedTo: "Charlie", projectId: "p-2" },
 
   // --- PROJECT P-3: Q1 Campaign (Marketing Strategy) ---
   { id: "p3-t1", title: "Finalize Ad Copy", description: "Review and approve copy for social channels.", date: "02/01/2026", statusColor: "red", assignedTo: "Marketer A", projectId: "p-3" },
@@ -53,6 +59,8 @@ export const MOCK_TASKS: (TaskItem)[] = [
   { id: "p4-t1", title: "Logo Redesign Review", description: "Present final three logo options to stakeholders for selection.", date: "03/01/2026", statusColor: "red", assignedTo: "Designer B", projectId: "p-4" },
   { id: "p4-t2", title: "Photography Style Guide Creation", description: "Document rules for image usage, filtering, and tone across all channels.", date: "03/03/2026", statusColor: "red", assignedTo: "Marketer A", projectId: "p-4" },
   { id: "p4-t3", title: "Finalize New Primary Color Palette", description: "Obtain final HEX/RGB/CMYK codes for the new color set.", date: "03/05/2026", statusColor: "red", assignedTo: "Designer B", projectId: "p-4" },
+  { id: "p3-t8", title: "Creative Assets Review", description: "Review ad creatives for brand compliance.", date: "02/12/2026", statusColor: "blue", assignedTo: "Marketer A", projectId: "p-3" },
+  { id: "p3-t9", title: "Email Template QA", description: "Check A/B test email templates for design issues and broken links.", date: "02/13/2026", statusColor: "blue", assignedTo: "Analyst C", projectId: "p-3" },
 
   { id: "p4-t4", title: "Update Brand Guidelines Document", description: "Incorporate new color palettes, typography, and voice standards.", date: "03/08/2026", statusColor: "yellow", assignedTo: "Marketer A", projectId: "p-4" },
   { id: "p4-t5", title: "Apply Refresh to Social Media Templates", description: "Update all reusable graphics and templates for Instagram, LinkedIn, and X.", date: "03/12/2026", statusColor: "yellow", assignedTo: "Designer B", projectId: "p-4" },
@@ -60,6 +68,8 @@ export const MOCK_TASKS: (TaskItem)[] = [
 
   { id: "p4-t7", title: "Replace All Website Assets", description: "Update all imagery, icons, and logos across the corporate website.", date: "03/20/2026", statusColor: "green", assignedTo: "Web Dev Team", projectId: "p-4" },
   { id: "p4-t8", title: "Internal Training on New Voice", description: "Conduct session for content creators on the updated brand voice and tone.", date: "03/25/2026", statusColor: "green", assignedTo: "Marketer A", projectId: "p-4" },
+  { id: "p4-t9", title: "Website Refresh QA", description: "Ensure all refreshed website assets render correctly across browsers.", date: "03/28/2026", statusColor: "blue", assignedTo: "Web Dev Team", projectId: "p-4" },
+  { id: "p4-t10", title: "Social Media Template Review", description: "Confirm all templates match brand guidelines.", date: "03/29/2026", statusColor: "blue", assignedTo: "Marketer A", projectId: "p-4" },
 
   // --- PROJECT P-5: Model Optimization (Data Science Unit) ---
   { id: "p5-t1", title: "Data Cleaning Pipeline Setup", description: "Implement automated data scrubbing and normalization jobs for input data.", date: "04/01/2026", statusColor: "red", assignedTo: "Data Engineer X", projectId: "p-5" },
@@ -73,28 +83,6 @@ export const MOCK_TASKS: (TaskItem)[] = [
 
   { id: "p5-t8", title: "Document Performance Gains", description: "Write final report comparing new model metrics to the baseline model.", date: "04/30/2026", statusColor: "green", assignedTo: "Data Engineer X", projectId: "p-5" },
   { id: "p5-t9", title: "Integrate New Model into Production API", description: "Deploy the optimized model and route live traffic to the new endpoint.", date: "05/05/2026", statusColor: "green", assignedTo: "Data Engineer X", projectId: "p-5" },
-];
-
-export const MOCK_COLUMNS: ColumnData[] = [
-  {
-    id: "p1-todo",
-    title: "To Do",
-    headerColor: "red",
-    tasks: MOCK_TASKS.filter(t => t.statusColor === "red"),
-    taskCount: MOCK_TASKS.filter(t => t.statusColor === "red").length,
-  },
-  {
-    id: "review",
-    title: "Code Review",
-    headerColor: "yellow",
-    tasks: MOCK_TASKS.filter(t => t.statusColor === "yellow"),
-    taskCount: MOCK_TASKS.filter(t => t.statusColor === "yellow").length,
-  },
-  {
-    id: "done",
-    title: "Done",
-    headerColor: "green",
-    tasks: MOCK_TASKS.filter(t => t.statusColor === "green"),
-    taskCount: MOCK_TASKS.filter(t => t.statusColor === "green").length,
-  },
+  { id: "p5-t10", title: "Model Validation Review", description: "Review test results and evaluate metrics against benchmarks.", date: "05/10/2026", statusColor: "blue", assignedTo: "Data Scientist Y", projectId: "p-5" },
+  { id: "p5-t11", title: "Deployment Pipeline QA", description: "Ensure the new model deployment runs correctly in staging.", date: "05/11/2026", statusColor: "blue", assignedTo: "Data Engineer X", projectId: "p-5" },
 ];
