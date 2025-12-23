@@ -1,2 +1,2 @@
-export * from "./KanbanColumn";
-export * from "./KanbanItemCard";
+export * from "./Column";
+export * from "./View";

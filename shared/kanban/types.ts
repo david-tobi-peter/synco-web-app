@@ -15,6 +15,6 @@ export interface TaskItem {
   assignedTo: string;
 }
 
-export interface KanbanItemCardProps {
+export interface ItemCardProps {
   task: TaskItem;
 }

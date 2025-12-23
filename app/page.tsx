@@ -10,7 +10,7 @@ const ProjectModal: React.FC<{ team: Team; onClose: () => void }> = ({ team, onC
   const router = useRouter();
 
   const handleProjectClick = (projectId: string) => {
-    router.push(`/kanban/${projectId}`);
+    router.push(`/project/${projectId}/kanban`);
     onClose();
   };
 
@@ -44,7 +44,6 @@ const ProjectModal: React.FC<{ team: Team; onClose: () => void }> = ({ team, onC
   );
 };
 
-
 export default function AuthPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isAuthenticating, setIsAuthenticating] = useState(true);
@@ -66,7 +65,6 @@ export default function AuthPage() {
   const handleModalClose = useCallback(() => {
     setSelectedTeam(null);
   }, []);
-
 
   if (isAuthenticating) {
     return (
