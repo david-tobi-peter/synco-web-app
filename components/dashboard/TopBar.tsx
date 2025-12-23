@@ -6,7 +6,7 @@ export const TopBar: React.FC = () => {
 
   return (
     <div
-      className="flex items-center justify-between px-6 py-2"
+      className="relative top-0 z-50 flex items-center justify-between px-6 py-2 bg-white/50 backdrop-blur-sm shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
     >
 
       <h1 className="text-xl font-bold tracking-tight text-blue-500">

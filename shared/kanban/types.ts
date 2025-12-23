@@ -8,6 +8,7 @@ export interface ColumnData {
 
 export interface TaskItem {
   id: string;
+  projectId: string;
   title: string;
   description: string;
   date: string;

@@ -1,18 +1,135 @@
-import { Plus, Link, ArrowRight } from "lucide-react";
+"use client";
 
-export const View = () => (
-  <div className="p-8">
-    <div className="flex items-center justify-between pb-4 mb-6">
-      <h2 className="text-2xl font-semibold text-gray-800">Kanban Board View</h2>
-      <button className="btn-primary flex items-center space-x-2">
-        <Plus className="w-5 h-5" />
-        <span>New Item</span>
-      </button>
+import { useState, useMemo } from "react";
+import { useRouter } from "next/navigation";
+import { ChevronDown } from "lucide-react";
+import { Column } from "./Column";
+import { MOCK_TASKS } from "@/data/kanban";
+import { MOCK_TEAMS } from "@/data/team";
+import { ColumnData } from "@/shared/kanban";
+
+interface KanbanViewProps {
+  projectId: string;
+}
+
+export const View = ({ projectId }: KanbanViewProps) => {
+  const router = useRouter();
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+
+  const { currentProject, currentTeam, teamProjects } = useMemo(() => {
+    const teamWithProject = MOCK_TEAMS.find(team =>
+      team.projects.some(p => p.id === projectId)
+    );
+
+    if (!teamWithProject) {
+      return {
+        currentProject: null,
+        currentTeam: null,
+        teamProjects: []
+      };
+    }
+
+    const project = teamWithProject.projects.find(p => p.id === projectId);
+
+    return {
+      currentProject: project ?? null,
+      currentTeam: teamWithProject,
+      teamProjects: teamWithProject.projects
+    };
+  }, [projectId]);
+
+  const projectColumns: ColumnData[] = useMemo(() => {
+    const projectTasks = MOCK_TASKS.filter(task => task.projectId === projectId);
+
+    return [
+      {
+        id: `${projectId}-todo`,
+        title: "To Do",
+        headerColor: "red",
+        tasks: projectTasks.filter(t => t.statusColor === "red"),
+        taskCount: projectTasks.filter(t => t.statusColor === "red").length,
+      },
+      {
+        id: `${projectId}-review`,
+        title: "Code Review",
+        headerColor: "yellow",
+        tasks: projectTasks.filter(t => t.statusColor === "yellow"),
+        taskCount: projectTasks.filter(t => t.statusColor === "yellow").length,
+      },
+      {
+        id: `${projectId}-done`,
+        title: "Done",
+        headerColor: "green",
+        tasks: projectTasks.filter(t => t.statusColor === "green"),
+        taskCount: projectTasks.filter(t => t.statusColor === "green").length,
+      },
+    ];
+  }, [projectId]);
+
+  const handleProjectSwitch = (newProjectId: string) => {
+    router.push(`/project/${newProjectId}/kanban`);
+    setIsDropdownOpen(false);
+  };
+
+  if (!currentProject) {
+    return (
+      <div className="flex items-center justify-center h-full">
+        <p className="text-gray-500">Project not found</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex-grow flex flex-col min-h-0">
+      <div className="relative z-10 flex items-center justify-between px-6 py-3 bg-white/80 border border-white/60 shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
+        <div className="relative">
+          <button
+            onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+            className="flex items-center gap-2 text-2xl font-semibold text-gray-800 hover:text-gray-600 transition-colors"
+          >
+            {currentProject.name}
+            <ChevronDown className={`w-5 h-5 transition-transform cursor-pointer ${isDropdownOpen ? 'rotate-180' : ''}`} />
+          </button>
+
+          {isDropdownOpen && (
+            <>
+              <div
+                className="fixed inset-0 z-10"
+                onClick={() => setIsDropdownOpen(false)}
+              />
+
+              <div className="absolute top-full left-0 mt-2 w-80 bg-white border border-gray-200 rounded-lg shadow-lg z-20 max-h-96 overflow-y-auto">
+                <div className="p-2 border-b border-gray-100 bg-gray-50">
+                  <p className="text-xs font-medium text-gray-500 uppercase px-2 py-1">
+                    {currentTeam?.name} Projects
+                  </p>
+                </div>
+
+                <div className="p-1">
+                  {teamProjects.map((project) => (
+                    <button
+                      key={project.id}
+                      onClick={() => handleProjectSwitch(project.id)}
+                      className={`w-full text-left px-3 py-2 rounded-md transition-colors cursor-pointer ${project.id === projectId
+                        ? 'bg-blue-50 text-blue-700 font-medium'
+                        : 'text-gray-700 hover:bg-gray-100'
+                        }`}
+                    >
+                      {project.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+
+      <div className="flex space-x-4 p-4 overflow-x-auto overflow-y-hidden flex-grow bg-gray-100">
+        {projectColumns.map((column) => (
+          <Column key={column.id} columnData={column} />
+        ))}
+      </div>
     </div>
-    <p className="text-gray-500">This is the Kanban board content area. We will build the columns here.</p>
-    <Link href="/kanban/column-setup" className="flex items-center space-x-1 mt-4 text-blue-500 hover:underline">
-      <span>Proceed to Kanban Column setup</span>
-      <ArrowRight className="w-4 h-4" />
-    </Link>
-  </div>
-);
+  );
+};

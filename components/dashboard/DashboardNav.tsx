@@ -15,7 +15,7 @@ const navItems: { id: ActiveTab; label: string; icon: LucideIcon }[] = [
 export const DashboardNav = ({ activeTab, projectId }: DashboardNavProps) => {
   return (
     <nav
-      className="flex items-center px-6 py-1 bg-white/50 backdrop-blur-sm shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
+      className="flex top-0 items-center px-6 py-1 bg-white/50 backdrop-blur-sm shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
     >
       <div className="flex space-x-3">
         {navItems.map((item) => {
