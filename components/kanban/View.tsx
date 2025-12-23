@@ -6,13 +6,13 @@ import { ChevronDown } from "lucide-react";
 import { Column } from "./Column";
 import { MOCK_TASKS } from "@/data/kanban";
 import { MOCK_TEAMS } from "@/data/team";
-import { ColumnData } from "@/shared/kanban";
+import { IColumnData } from "@/shared/kanban";
 
-interface KanbanViewProps {
+interface IKanbanViewProps {
   projectId: string;
 }
 
-export const View = ({ projectId }: KanbanViewProps) => {
+export const View = ({ projectId }: IKanbanViewProps) => {
   const router = useRouter();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
@@ -34,7 +34,7 @@ export const View = ({ projectId }: KanbanViewProps) => {
     };
   }, [projectId]);
 
-  const projectColumns: ColumnData[] = useMemo(() => {
+  const projectColumns: IColumnData[] = useMemo(() => {
     const projectTasks = MOCK_TASKS.filter(task => task.projectId === projectId);
 
     return [

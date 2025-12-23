@@ -2,7 +2,7 @@ import Link from "next/link";
 import { LayoutGrid, BarChart, LucideIcon } from "lucide-react";
 import { ActiveTab } from "@/shared/dashboard";
 
-interface DashboardNavProps {
+interface IDashboardNavProps {
   activeTab: ActiveTab;
   projectId: string;
 }
@@ -12,7 +12,7 @@ const navItems: { id: ActiveTab; label: string; icon: LucideIcon }[] = [
   { id: "analytics", label: "Analytics", icon: BarChart },
 ];
 
-export const DashboardNav = ({ activeTab, projectId }: DashboardNavProps) => {
+export const DashboardNav = ({ activeTab, projectId }: IDashboardNavProps) => {
   return (
     <nav
       className="flex top-0 items-center px-6 py-1 bg-white/50 backdrop-blur-sm shadow-[0_1px_3px_rgba(0,0,0,0.04)]"

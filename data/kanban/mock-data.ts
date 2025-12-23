@@ -1,6 +1,6 @@
-import { ColumnData, TaskItem } from "@/shared/kanban";
+import { IColumnData, ITaskItem } from "@/shared/kanban";
 
-export const MOCK_TASKS: (TaskItem)[] = [
+export const MOCK_TASKS: (ITaskItem)[] = [
   // --- PROJECT P-1: Alpha Release (Product Dev Team) ---
   { id: "p1-t1", title: "Implement Auth Flow with Firebase and Firebase and Firebase", description: "Set up sign-in, sign-up, and session management using Firebase Authentication hooks.", date: "01/05/2026", statusColor: "red", assignedTo: "Alice", projectId: "p-1" },
   { id: "p1-t2", title: "Define Core Database Schema", description: "Finalize structure for Tasks, Users, and Columns in Firestore/Supabase.", date: "01/06/2026", statusColor: "red", assignedTo: "Bob", projectId: "p-1" },
