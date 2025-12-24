@@ -84,16 +84,13 @@ export const View = ({ projectId }: IKanbanViewProps) => {
       )
     );
 
-    // Clear any existing timeout for this task
     const existingTimeout = timeoutsRef.current.get(taskId);
     if (existingTimeout) {
       clearTimeout(existingTimeout);
     }
 
-    // Add to recently moved
     setRecentlyMoved(prev => new Set(prev).add(taskId));
 
-    // Remove after 5 seconds
     const timeout = setTimeout(() => {
       setRecentlyMoved(prev => {
         const newSet = new Set(prev);
@@ -106,7 +103,6 @@ export const View = ({ projectId }: IKanbanViewProps) => {
     timeoutsRef.current.set(taskId, timeout);
   };
 
-  // Cleanup timeouts on unmount
   useEffect(() => {
     return () => {
       timeoutsRef.current.forEach(timeout => clearTimeout(timeout));

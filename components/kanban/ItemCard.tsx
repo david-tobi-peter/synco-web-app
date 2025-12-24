@@ -7,7 +7,7 @@ import { TaskDetailModal } from "@/modals";
 
 const FadedBorderColorMap = {
   red: "border-red-300",
-  yellow: "border-yellow-300",
+  yellow: "border-yellow-200",
   blue: "border-blue-300",
   green: "border-green-300"
 };
