@@ -2,11 +2,36 @@
 
 import { useState } from "react";
 import { ChevronRight, ChevronDown, Plus } from "lucide-react";
-import { BadgeColorMap, BorderColorMap, IColumnData } from "@/shared/kanban";
+import { BadgeColorMap, BorderColorMap, IColumnData, StatusColorType } from "@/shared/kanban";
 import { ItemCard } from "./ItemCard";
 
-export const Column: React.FC<{ columnData: IColumnData }> = ({ columnData }) => {
+export const Column: React.FC<{
+  columnData: IColumnData;
+  onMoveTask: (taskId: string, toColor: StatusColorType) => void;
+  recentlyMovedTasks: Set<string>;
+}> = ({ columnData, onMoveTask, recentlyMovedTasks }) => {
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isOver, setIsOver] = useState(false);
+
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsOver(true);
+  };
+
+  const handleDragLeave = () => {
+    setIsOver(false);
+  };
+
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsOver(false);
+
+    const raw = e.dataTransfer.getData("application/json");
+    if (!raw) return;
+
+    const { taskId } = JSON.parse(raw);
+    onMoveTask(taskId, columnData.headerColor);
+  };
 
   const PREVIEW_COUNT = 3;
   const visibleTasks = isCollapsed
@@ -16,7 +41,10 @@ export const Column: React.FC<{ columnData: IColumnData }> = ({ columnData }) =>
 
   return (
     <div
-      className={`flex-shrink-0 w-80 rounded-lg bg-gradient-to-tr from-white/95 via-white/90 to-white/95 shadow-sm flex flex-col transition-shadow duration-150 ${isCollapsed ? '' : 'max-h-full'}`}
+      className={`flex-shrink-0 w-80 rounded-lg bg-gradient-to-tr from-white/95 via-white/90 to-white/95 shadow-sm flex flex-col transition-all duration-150 ${isCollapsed ? '' : 'max-h-full'} ${isOver ? 'ring-2 ring-blue-400 shadow-lg' : ''}`}
+      onDragOver={handleDragOver}
+      onDragLeave={handleDragLeave}
+      onDrop={handleDrop}
     >
       <div className="flex items-center justify-between px-3 py-2 flex-shrink-0">
         <div className="flex items-center space-x-2">
@@ -82,7 +110,12 @@ export const Column: React.FC<{ columnData: IColumnData }> = ({ columnData }) =>
         ) : (
           <>
             {columnData.tasks.map((task) => (
-              <ItemCard key={task.id} task={task} columnColor={task.statusColor} />
+              <ItemCard
+                key={task.id}
+                task={task}
+                columnColor={task.statusColor}
+                isRecentlyMoved={recentlyMovedTasks.has(task.id)}
+              />
             ))}
           </>
         )}

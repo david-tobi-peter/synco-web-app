@@ -5,7 +5,18 @@ import { Clock, UserCircle2, MoreHorizontal } from "lucide-react";
 import { BorderColorMap, IItemCardProps } from "@/shared/kanban";
 import { TaskDetailModal } from "@/modals";
 
-export const ItemCard: React.FC<IItemCardProps> = ({ task, columnColor }) => {
+const FadedBorderColorMap = {
+  red: "border-red-300",
+  yellow: "border-yellow-300",
+  blue: "border-blue-300",
+  green: "border-green-300"
+};
+
+export const ItemCard: React.FC<IItemCardProps & { isRecentlyMoved?: boolean }> = ({
+  task,
+  columnColor,
+  isRecentlyMoved = false
+}) => {
   const [showModal, setShowModal] = useState(false);
   const canModify = columnColor === "red";
 
@@ -20,13 +31,30 @@ export const ItemCard: React.FC<IItemCardProps> = ({ task, columnColor }) => {
     setShowModal(false);
   };
 
+  const handleDragStart = (e: React.DragEvent) => {
+    e.dataTransfer.setData(
+      "application/json",
+      JSON.stringify({
+        taskId: task.id,
+        fromColor: task.statusColor,
+      })
+    );
+    e.dataTransfer.effectAllowed = "move";
+  };
+
+  const borderColor = isRecentlyMoved
+    ? FadedBorderColorMap[columnColor]
+    : BorderColorMap[columnColor];
+
   return (
     <>
       <div
-        className={`relative rounded-lg p-3 bg-gradient-to-tr from-white via-white/95 to-white/90 border-l-4 ${BorderColorMap[columnColor]} shadow-[0_1px_3px_rgba(0,0,0,0.08),0_4px_6px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_6px_rgba(0,0,0,0.1),0_8px_12px_rgba(0,0,0,0.06)] transition-shadow duration-150 cursor-grab active:cursor-grabbing group
+        className={`relative rounded-lg p-3 bg-gradient-to-tr from-white via-white/95 to-white/90 border-l-4 ${borderColor} shadow-[0_1px_3px_rgba(0,0,0,0.08),0_4px_6px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_6px_rgba(0,0,0,0.1),0_8px_12px_rgba(0,0,0,0.06)] transition-all duration-300 cursor-grab active:cursor-grabbing group
         `}
         data-task-id={task.id}
         onClick={handleCardClick}
+        draggable
+        onDragStart={handleDragStart}
       >
         <button
           data-open-modal

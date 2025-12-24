@@ -1,12 +1,12 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { Column } from "./Column";
 import { MOCK_TASKS } from "@/data/kanban";
 import { MOCK_TEAMS } from "@/data/team";
-import { IColumnData } from "@/shared/kanban";
+import { IColumnData, StatusColorType } from "@/shared/kanban";
 
 interface IKanbanViewProps {
   projectId: string;
@@ -15,6 +15,9 @@ interface IKanbanViewProps {
 export const View = ({ projectId }: IKanbanViewProps) => {
   const router = useRouter();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [tasks, setTasks] = useState(MOCK_TASKS);
+  const [recentlyMoved, setRecentlyMoved] = useState<Set<string>>(new Set());
+  const timeoutsRef = useRef<Map<string, NodeJS.Timeout>>(new Map());
 
   const { currentProject, currentTeam, teamProjects } = useMemo(() => {
     const teamWithProject = MOCK_TEAMS.find(team =>
@@ -35,7 +38,7 @@ export const View = ({ projectId }: IKanbanViewProps) => {
   }, [projectId]);
 
   const projectColumns: IColumnData[] = useMemo(() => {
-    const projectTasks = MOCK_TASKS.filter(task => task.projectId === projectId);
+    const projectTasks = tasks.filter(task => task.projectId === projectId);
 
     return [
       {
@@ -67,12 +70,48 @@ export const View = ({ projectId }: IKanbanViewProps) => {
         taskCount: projectTasks.filter(t => t.statusColor === "green").length,
       },
     ];
-  }, [projectId]);
+  }, [projectId, tasks]);
 
   const handleProjectSwitch = (newProjectId: string) => {
     router.push(`/project/${newProjectId}/kanban`);
     setIsDropdownOpen(false);
   };
+
+  const handleMoveTask = (taskId: string, toColor: StatusColorType) => {
+    setTasks(prevTasks =>
+      prevTasks.map(task =>
+        task.id === taskId ? { ...task, statusColor: toColor } : task
+      )
+    );
+
+    // Clear any existing timeout for this task
+    const existingTimeout = timeoutsRef.current.get(taskId);
+    if (existingTimeout) {
+      clearTimeout(existingTimeout);
+    }
+
+    // Add to recently moved
+    setRecentlyMoved(prev => new Set(prev).add(taskId));
+
+    // Remove after 5 seconds
+    const timeout = setTimeout(() => {
+      setRecentlyMoved(prev => {
+        const newSet = new Set(prev);
+        newSet.delete(taskId);
+        return newSet;
+      });
+      timeoutsRef.current.delete(taskId);
+    }, 5000);
+
+    timeoutsRef.current.set(taskId, timeout);
+  };
+
+  // Cleanup timeouts on unmount
+  useEffect(() => {
+    return () => {
+      timeoutsRef.current.forEach(timeout => clearTimeout(timeout));
+    };
+  }, []);
 
   if (!currentProject) {
     return (
@@ -134,7 +173,12 @@ export const View = ({ projectId }: IKanbanViewProps) => {
 
       <div className="flex space-x-4 p-4 overflow-x-auto items-start">
         {projectColumns.map((column) => (
-          <Column key={column.id} columnData={column} />
+          <Column
+            key={column.id}
+            columnData={column}
+            onMoveTask={handleMoveTask}
+            recentlyMovedTasks={recentlyMoved}
+          />
         ))}
       </div>
     </div>
