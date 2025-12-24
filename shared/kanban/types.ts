@@ -8,10 +8,29 @@ export interface IColumnData {
   headerColor: StatusColorType;
 }
 
+export interface ITaskActivityEntry {
+  user: string;
+  date: string;
+  entry: string;
+}
+
+export interface ITaskLink {
+  label: string;
+  url: string;
+}
+
+export interface ITaskCertifier {
+  name: string;
+  date: string;
+}
+
 export interface ITaskItem {
   id: string;
   projectId: string;
   title: string;
+  activityLogs?: ITaskActivityEntry[];
+  certifiedBy?: ITaskCertifier;
+  links?: ITaskLink[];
   description: string;
   date: string;
   statusColor: StatusColorType;
