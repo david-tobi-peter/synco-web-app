@@ -10,7 +10,7 @@ export const TopBar: React.FC = () => {
     >
 
       <h1 className="text-xl font-bold tracking-tight text-blue-500">
-        ARCHIV
+        SYNCO
       </h1>
 
       <div className="flex items-center space-x-2 text-sm">

@@ -8,8 +8,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Archiv - The Definitive Work Record and Audit Trail",
-  description: "A high contrast, data focused application for tracking and recording work.",
+  title: "Synco - The Integrated Project and Process Management Suite",
+  description: "Synco provides comprehensive, synchronized views for planning, orchestrating, and optimizing project flows and business processes.",
 };
 
 export default function RootLayout({
